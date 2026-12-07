@@ -262,6 +262,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return legacyRedirects;
   },
+  async rewrites() {
+    return [
+      {
+        source: "/media/:path*",
+        destination: "https://media.fiam.com.pk/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

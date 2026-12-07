@@ -60,6 +60,7 @@ export function CategoryGrid() {
                   src={src}
                   alt={cat.name}
                   fill
+                  unoptimized
                   quality={92}
                   sizes="(max-width:1024px) 50vw, 25vw"
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
