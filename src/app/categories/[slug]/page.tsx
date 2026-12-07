@@ -101,7 +101,7 @@ export default async function CategoryPage({ params }: Props) {
           {node.image ? (
             <div data-parallax="12" className="absolute inset-x-0 -inset-y-[8%]">
               <Image
-                src={node.image}
+                src={nodeImage(node) || node.image}
                 alt=""
                 fill
                 priority

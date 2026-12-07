@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllBlogSlugs, getBlogPost, type BlogBlock } from "@/data/blog";
+import { mediaUrl } from "@/lib/media";
 import {
   JsonLd,
   absoluteUrl,
@@ -22,11 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) return {};
+  const image = mediaUrl(post.image);
   return buildMetadata({
     title: post.seoTitle,
     description: post.description,
     path: `/blog/${post.slug}`,
-    image: absoluteUrl(post.image),
+    image: absoluteUrl(image),
     keywords: post.keywords,
     type: "article",
   });
@@ -106,6 +108,7 @@ export default async function BlogPostPage({ params }: Props) {
     month: "long",
     day: "numeric",
   });
+  const image = mediaUrl(post.image);
 
   return (
     <>
@@ -120,7 +123,7 @@ export default async function BlogPostPage({ params }: Props) {
             title: post.title,
             description: post.description,
             path: `/blog/${post.slug}`,
-            image: post.image,
+            image,
             date: post.date,
             keywords: post.keywords,
           }),
@@ -132,7 +135,7 @@ export default async function BlogPostPage({ params }: Props) {
         <header className="relative isolate overflow-hidden bg-bg-deep text-white">
           <div className="absolute inset-0">
             <Image
-              src={post.image}
+              src={image}
               alt={post.imageAlt}
               fill
               priority
@@ -172,7 +175,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="mx-auto max-w-3xl space-y-6">
             <div className="relative aspect-[16/9] overflow-hidden border border-line bg-bg-deep">
               <Image
-                src={post.image}
+                src={image}
                 alt={post.imageAlt}
                 fill
                 sizes="(max-width:768px) 100vw, 768px"

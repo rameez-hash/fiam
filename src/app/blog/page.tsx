@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { blogPosts } from "@/data/blog";
+import { mediaUrl } from "@/lib/media";
 import { JsonLd, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -55,7 +56,7 @@ export default function BlogPage() {
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-bg-deep">
                   <Image
-                    src={post.image}
+                    src={mediaUrl(post.image)}
                     alt={post.imageAlt}
                     fill
                     sizes="(max-width:768px) 100vw, 50vw"

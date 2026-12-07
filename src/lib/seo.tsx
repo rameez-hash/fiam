@@ -7,6 +7,7 @@ import { brandKeywords, pakistanCities } from "@/data/seo-keywords";
 const siteName = "Fiam Pakistan";
 
 export function absoluteUrl(path = "/") {
+  if (/^https?:\/\//i.test(path)) return path;
   const base = company.siteUrl.replace(/\/$/, "");
   const p = path.startsWith("/") ? path : `/${path}`;
   return `${base}${p}`;

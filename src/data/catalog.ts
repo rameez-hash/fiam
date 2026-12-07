@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 import raw from "./catalog.json";
 
 export type SpecRow = { label: string; value: string };
@@ -114,10 +115,16 @@ export const catalogProducts: CatalogProduct[] = data.products.map((p) => {
     const fallback = p.cover || rawById.get(p.nodeId)?.image || "";
     if (fallback) images = [fallback];
   }
+  const unique = [...new Set(images)];
+  const cover = p.cover || unique[0] || "";
   return {
     ...p,
-    cover: p.cover || images[0] || "",
-    images: [...new Set(images)],
+    cover: mediaUrl(cover),
+    images: unique.map(mediaUrl),
+    sections: p.sections.map((s) => ({
+      ...s,
+      images: s.images.map(mediaUrl),
+    })),
   };
 });
 const productById = new Map(catalogProducts.map((p) => [p.id, p]));
@@ -168,7 +175,7 @@ export const categoryCovers: Record<string, string> = {
 };
 
 export function nodeImage(node: CatalogNode): string {
-  if (node.image) return node.image;
+  if (node.image) return mediaUrl(node.image);
   const first = getNodeProducts(node)[0];
   if (first?.cover) return first.cover;
   for (const child of getChildren(node)) {
@@ -179,7 +186,7 @@ export function nodeImage(node: CatalogNode): string {
 }
 
 export function categoryCoverImage(node: CatalogNode): string {
-  return categoryCovers[node.slug] || nodeImage(node);
+  return mediaUrl(categoryCovers[node.slug] || "") || nodeImage(node);
 }
 
 export const productImage = (p: CatalogProduct) => p.cover || p.images[0] || "";

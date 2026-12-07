@@ -252,6 +252,11 @@ const nextConfig: NextConfig = {
         protocol: "http",
         hostname: "www.fiam.cc",
       },
+      // R2 custom domain (set NEXT_PUBLIC_MEDIA_URL to match)
+      {
+        protocol: "https",
+        hostname: "media.fiam.com.pk",
+      },
     ],
   },
   async redirects() {
