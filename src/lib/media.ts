@@ -8,14 +8,13 @@ const DEFAULT_MEDIA_BASE = "https://media.fiam.com.pk";
 const PROXY_MEDIA_BASE = "/media";
 
 function mediaBase(): string {
-  const env = process.env.NEXT_PUBLIC_MEDIA_URL;
-  if (env !== undefined) {
-    const trimmed = env.trim();
-    if (trimmed === "") return "";
-    return trimmed.replace(/\/$/, "");
-  }
-  if (process.env.VERCEL) return PROXY_MEDIA_BASE;
-  return DEFAULT_MEDIA_BASE;
+  const env = process.env.NEXT_PUBLIC_MEDIA_URL?.trim();
+  // Direct R2 host only when explicitly requested (saves Vercel edge hops).
+  if (env === "direct" || env === DEFAULT_MEDIA_BASE) return DEFAULT_MEDIA_BASE;
+  if (env === "local" || env === "") return "";
+  if (env) return env.replace(/\/$/, "");
+  // Default: same-origin /media/* → R2 (works even when media.* DNS is broken).
+  return PROXY_MEDIA_BASE;
 }
 
 export function mediaUrl(path: string): string {
