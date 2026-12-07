@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { mediaUrl } from "@/lib/media";
 
 const features = [
   {
@@ -66,9 +67,10 @@ export function SolarLights() {
           <div className="order-1 lg:order-2">
             <div data-anim="image" className="relative aspect-[3/4] overflow-hidden bg-bg-muted">
               <Image
-                src="/solar-lights-v2.jpg"
+                src={mediaUrl("/solar-lights-v2.jpg")}
                 alt="Solar street lights along an outdoor walkway at dusk"
                 fill
+                unoptimized
                 quality={92}
                 className="object-cover object-center"
                 sizes="(max-width:1024px) 100vw, 50vw"

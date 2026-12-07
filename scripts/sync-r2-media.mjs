@@ -27,6 +27,20 @@ const onlyDir = (() => {
 
 const FOLDERS = ["catalog", "blog", "categories", "sections", "benefits"];
 
+/** Marketing assets at public/ root (same keys on R2). */
+const ROOT_FILES = [
+  "hero-no1.jpg",
+  "hero-decorative.jpg",
+  "hero-outdoor.jpg",
+  "hero-commercial-v2.jpg",
+  "hero-modules.jpg",
+  "solar-lights-v2.jpg",
+  "atmosphere-band-v2.jpg",
+  "fiam-logo.png",
+  "fiam-logo-light.png",
+  "logo.png",
+];
+
 function readWranglerToken() {
   if (process.env.CLOUDFLARE_API_TOKEN) return process.env.CLOUDFLARE_API_TOKEN;
   const candidates = [
@@ -133,10 +147,23 @@ async function runPool(items, limit, worker) {
   return { ok, fail, skipped };
 }
 
-const folders = onlyDir ? [onlyDir] : FOLDERS;
 let files = [];
-for (const folder of folders) {
-  files = files.concat(walk(path.join(PUBLIC, folder)));
+if (onlyDir === "site") {
+  for (const name of ROOT_FILES) {
+    const full = path.join(PUBLIC, name);
+    if (fs.existsSync(full)) files.push(full);
+  }
+} else {
+  const folders = onlyDir ? [onlyDir] : FOLDERS;
+  for (const folder of folders) {
+    files = files.concat(walk(path.join(PUBLIC, folder)));
+  }
+  if (!onlyDir) {
+    for (const name of ROOT_FILES) {
+      const full = path.join(PUBLIC, name);
+      if (fs.existsSync(full)) files.push(full);
+    }
+  }
 }
 
 console.log(`Bucket: ${BUCKET}`);

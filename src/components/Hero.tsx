@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { heroSlides } from "@/data/products";
+import { mediaUrl } from "@/lib/media";
 
 gsap.registerPlugin(useGSAP);
 
@@ -125,9 +126,10 @@ export function Hero() {
           aria-hidden={i !== index}
         >
           <Image
-            src={s.image}
+            src={mediaUrl(s.image)}
             alt={s.title.replace("\n", " ")}
             fill
+            unoptimized
             priority={i === 0}
             quality={92}
             sizes="100vw"

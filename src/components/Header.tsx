@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { company } from "@/data/products";
+import { mediaUrl } from "@/lib/media";
 import { Logo } from "./Logo";
 
 export type MenuCategory = {
@@ -267,7 +268,7 @@ export function Header({ menu }: { menu: MenuCategory[] }) {
           <div className="mb-10 flex items-center justify-between">
             <Link href="/" onClick={() => setOpen(false)} aria-label="Fiam Pakistan home">
               <Image
-                src="/fiam-logo-light.png"
+                src={mediaUrl("/fiam-logo-light.png")}
                 alt="FIAM"
                 width={148}
                 height={45}

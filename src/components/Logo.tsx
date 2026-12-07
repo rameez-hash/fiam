@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { mediaUrl } from "@/lib/media";
 
 type LogoProps = {
   className?: string;
@@ -22,7 +23,7 @@ export function Logo({
   variant = "dark",
 }: LogoProps) {
   const s = sizes[size];
-  const src = variant === "light" ? "/fiam-logo-light.png" : "/fiam-logo.png";
+  const src = mediaUrl(variant === "light" ? "/fiam-logo-light.png" : "/fiam-logo.png");
 
   return (
     <Link

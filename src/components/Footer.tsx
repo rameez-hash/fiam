@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { topCategories } from "@/data/catalog";
 import { company } from "@/data/products";
+import { mediaUrl } from "@/lib/media";
 import { NewsletterForm } from "./NewsletterForm";
 
 const informationLinks = [
@@ -54,7 +55,7 @@ export function Footer() {
         <div className="flex flex-col gap-6 border-b border-white/15 py-8 sm:flex-row sm:items-center sm:justify-between">
           <Link href="/" aria-label="Fiam Pakistan home" className="inline-flex">
             <Image
-              src="/fiam-logo-light.png"
+              src={mediaUrl("/fiam-logo-light.png")}
               alt="FIAM"
               width={140}
               height={42}

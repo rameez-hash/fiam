@@ -3,8 +3,10 @@ import type { CatalogProduct } from "@/data/catalog";
 import { topCategories } from "@/data/catalog";
 import { company } from "@/data/products";
 import { brandKeywords, pakistanCities } from "@/data/seo-keywords";
+import { mediaUrl } from "@/lib/media";
 
 const siteName = "Fiam Pakistan";
+const defaultOgImage = "/hero-no1.jpg";
 
 export function absoluteUrl(path = "/") {
   if (/^https?:\/\//i.test(path)) return path;
@@ -29,7 +31,7 @@ export function buildMetadata({
   type?: "website" | "article";
 }): Metadata {
   const url = absoluteUrl(path);
-  const ogImage = image || absoluteUrl("/og-default.jpg");
+  const ogImage = image || absoluteUrl(mediaUrl(defaultOgImage));
   const mergedKeywords = [...new Set([...brandKeywords, ...keywords])];
 
   return {
@@ -83,8 +85,8 @@ export function organizationJsonLd() {
       "LED lights shop Pakistan",
     ],
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/fiam-logo.png"),
-    image: absoluteUrl("/og-default.jpg"),
+    logo: absoluteUrl(mediaUrl("/fiam-logo.png")),
+    image: absoluteUrl(mediaUrl(defaultOgImage)),
     description: company.description,
     email: company.email,
     telephone: company.phone,
@@ -157,7 +159,7 @@ export function websiteJsonLd() {
     publisher: {
       "@type": "Organization",
       name: company.legalName,
-      logo: absoluteUrl("/fiam-logo.png"),
+      logo: absoluteUrl(mediaUrl("/fiam-logo.png")),
     },
     potentialAction: {
       "@type": "SearchAction",
@@ -261,7 +263,7 @@ export function articleJsonLd(post: {
     publisher: {
       "@type": "Organization",
       name: company.name,
-      logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png") },
+      logo: { "@type": "ImageObject", url: absoluteUrl(mediaUrl("/fiam-logo.png")) },
     },
     mainEntityOfPage: absoluteUrl(post.path),
     keywords: post.keywords?.join(", "),

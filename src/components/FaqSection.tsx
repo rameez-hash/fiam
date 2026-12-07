@@ -4,6 +4,7 @@ import gsap from "gsap";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { mediaUrl } from "@/lib/media";
 
 export type FaqItem = {
   question: string;
@@ -131,9 +132,10 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
         >
           <div className="relative h-full min-h-[360px] sm:min-h-[480px] lg:sticky lg:top-0 lg:h-[min(100vh,920px)] lg:min-h-[720px]">
             <Image
-              src="/sections/faq-showroom.jpg"
+              src={mediaUrl("/sections/faq-showroom.jpg")}
               alt="FIAM lighting showroom with decorative and commercial fixtures"
               fill
+              unoptimized
               quality={92}
               sizes="(max-width:1024px) 100vw, 52vw"
               className="object-cover object-[center_35%]"

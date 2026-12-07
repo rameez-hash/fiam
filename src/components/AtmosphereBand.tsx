@@ -1,14 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
+import { mediaUrl } from "@/lib/media";
 
 export function AtmosphereBand() {
   return (
     <section className="relative isolate min-h-[64vh] overflow-hidden bg-bg-deep text-white">
       <div data-parallax="14" className="absolute inset-x-0 -inset-y-[12%]">
         <Image
-          src="/atmosphere-band-v2.jpg"
+          src={mediaUrl("/atmosphere-band-v2.jpg")}
           alt="Architectural lighting project atmosphere"
           fill
+          unoptimized
           quality={92}
           sizes="100vw"
           className="object-cover object-center"
