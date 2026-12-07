@@ -9,11 +9,11 @@ const PROXY_MEDIA_BASE = "/media";
 
 function mediaBase(): string {
   const env = process.env.NEXT_PUBLIC_MEDIA_URL?.trim();
-  // Direct R2 host only when explicitly requested (saves Vercel edge hops).
-  if (env === "direct" || env === DEFAULT_MEDIA_BASE) return DEFAULT_MEDIA_BASE;
+  // "direct" only — full media.fiam.com.pk URL in env is ignored (many ISPs break that subdomain).
+  if (env === "direct") return DEFAULT_MEDIA_BASE;
   if (env === "local" || env === "") return "";
-  if (env) return env.replace(/\/$/, "");
-  // Default: same-origin /media/* → R2 (works even when media.* DNS is broken).
+  if (env && env !== DEFAULT_MEDIA_BASE) return env.replace(/\/$/, "");
+  // Default: same-origin /media/* → R2 (same paths; no separate DNS lookup).
   return PROXY_MEDIA_BASE;
 }
 
