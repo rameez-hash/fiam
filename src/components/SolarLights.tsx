@@ -7,9 +7,14 @@ const features = [
     title: "Solar powered",
     text: "Daytime charge, automatic night operation.",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden>
+        <circle cx="12" cy="12" r="4.25" fill="currentColor" opacity="0.95" />
+        <path
+          d="M12 2.5v2.2M12 19.3v2.2M4.5 4.5l1.55 1.55M18 18l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.5 19.5l1.55-1.55M18 6l1.55-1.55"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+        />
       </svg>
     ),
   },
@@ -17,9 +22,10 @@ const features = [
     title: "Outdoor ready",
     text: "Built for pathways, campuses, and open sites.",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-        <path d="M12 3 4 21h16L12 3Z" strokeLinejoin="round" />
-        <path d="M12 16v-5" />
+      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+        <path d="M4 20h16" strokeLinecap="round" />
+        <path d="M6 17l4.5-8 4 6 2.5-4.5L19 17" strokeLinejoin="round" strokeLinecap="round" />
+        <circle cx="17" cy="7" r="2.25" fill="currentColor" />
       </svg>
     ),
   },
@@ -27,8 +33,8 @@ const features = [
     title: "Low running cost",
     text: "No wiring bills after install.",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-        <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z" strokeLinejoin="round" />
+      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden>
+        <path d="M13.2 2.4 4.8 14.2H12l-1.2 7.4L19.2 9.8H12l1.2-7.4Z" />
       </svg>
     ),
   },
@@ -36,9 +42,10 @@ const features = [
     title: "Project supply",
     text: "Available for bulk and corporate orders.",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
-        <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z" />
-        <path d="M3 9l2.5-5h13L21 9M8 13h8" />
+      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+        <path d="M4 8.5 6.2 4h11.6L20 8.5v11H4V8.5Z" strokeLinejoin="round" />
+        <path d="M4 8.5h16" />
+        <path d="M9.5 13h5" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -51,8 +58,8 @@ export function SolarLights() {
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_100%_50%,rgba(232,93,4,0.09),transparent_55%),radial-gradient(ellipse_50%_40%_at_0%_100%,rgba(232,93,4,0.06),transparent_50%)]"
       />
-      <div className="container-page section-pad relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-16 xl:gap-20">
+      <div className="container-page section-pad relative py-[clamp(2.75rem,5vw,4.5rem)]">
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-12">
           <div className="order-2 lg:order-1">
             <p
               data-anim="fade"
@@ -62,40 +69,42 @@ export function SolarLights() {
             </p>
             <h2
               data-anim="lines"
-              className="mt-3 max-w-lg text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.12] tracking-tight text-ink"
+              className="mt-2 max-w-lg text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.12] tracking-tight text-ink"
             >
               Solar street lighting for outdoor projects
             </h2>
-            <p data-anim="fade" className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft">
+            <p data-anim="fade" className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-soft">
               Reliable solar fixtures for pathways, compounds, and commercial outdoor areas. Practical
               to install and economical to run across Pakistan.
             </p>
 
-            <ul data-anim="stagger" className="mt-9 grid gap-3 sm:grid-cols-2 sm:gap-4">
+            <ul data-anim="stagger" className="mt-6 grid gap-2.5 sm:grid-cols-2 sm:gap-3">
               {features.map((item) => (
                 <li
                   key={item.title}
-                  className="group border border-line/80 bg-white/80 p-4 shadow-[0_1px_0_rgba(0,0,0,0.04)] transition-[border-color,box-shadow] duration-300 hover:border-accent/50 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)]"
+                  className="group flex gap-3 border border-line/80 bg-white/90 p-3.5 shadow-[0_1px_0_rgba(0,0,0,0.04)] transition-[border-color,box-shadow] duration-300 hover:border-accent/45 hover:shadow-[0_10px_28px_rgba(0,0,0,0.07)] sm:p-4"
                 >
-                  <span className="inline-flex h-9 w-9 items-center justify-center bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-accent text-white shadow-[0_6px_16px_rgba(232,93,4,0.28)] transition-transform duration-300 group-hover:scale-[1.04]">
                     {item.icon}
                   </span>
-                  <p className="mt-3 text-sm font-semibold text-ink">{item.title}</p>
-                  <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">{item.text}</p>
+                  <div className="min-w-0 pt-0.5">
+                    <p className="text-sm font-semibold text-ink">{item.title}</p>
+                    <p className="mt-0.5 text-[13px] leading-snug text-ink-soft">{item.text}</p>
+                  </div>
                 </li>
               ))}
             </ul>
 
-            <div data-anim="fade" className="mt-9 flex flex-wrap gap-3">
+            <div data-anim="fade" className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/categories/outdoor-light"
-                className="inline-flex bg-accent px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:bg-accent-deep"
+                className="inline-flex bg-accent px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:bg-accent-deep"
               >
                 Outdoor lights
               </Link>
               <Link
                 href="/corporate"
-                className="inline-flex border border-ink/15 bg-white px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
+                className="inline-flex border border-ink/15 bg-white px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.06em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
               >
                 Bulk quote
               </Link>

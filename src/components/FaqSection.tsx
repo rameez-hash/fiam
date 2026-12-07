@@ -4,12 +4,22 @@ import gsap from "gsap";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { storeCities, storeContact } from "@/data/stores";
+import { company } from "@/data/products";
 import { mediaUrl } from "@/lib/media";
 
 export type FaqItem = {
   question: string;
   answer: string;
 };
+
+const storeCount = storeCities.reduce((n, c) => n + c.stores.length, 0);
+
+const highlights = [
+  { label: "Partner stores", value: `${storeCount}+` },
+  { label: "Cities", value: String(storeCities.length) },
+  { label: "Importer since", value: "1980" },
+];
 
 export function FaqSection({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState(0);
@@ -37,8 +47,8 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
 
   return (
     <section className="border-t border-line bg-bg">
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-        <div className="order-2 flex flex-col justify-center px-5 py-14 sm:px-8 md:py-20 lg:order-1 lg:pl-[max(1.25rem,calc((100vw-1180px)/2))] lg:pr-10 xl:pr-14">
+      <div className="grid lg:min-h-[min(720px,92vh)] lg:grid-cols-2 lg:items-stretch">
+        <div className="order-2 flex flex-col justify-center px-5 py-10 sm:px-8 lg:order-1 lg:py-12 lg:pl-[max(1.25rem,calc((100vw-1180px)/2))] lg:pr-10 xl:pr-12">
           <p
             data-anim="fade"
             className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent"
@@ -48,18 +58,51 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
 
           <h2
             data-anim="lines"
-            className="mt-3 text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.12] tracking-tight text-ink"
+            className="mt-2 text-[clamp(1.75rem,3.6vw,2.75rem)] font-semibold leading-[1.12] tracking-tight text-ink"
           >
             Have a question?
             <br />
             <span className="text-ink/45">We can help</span>
           </h2>
 
-          <p data-anim="fade" className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft">
+          <p data-anim="fade" className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-soft">
             Products, store locations, and project or bulk order support from Fiam Pakistan.
           </p>
 
-          <div data-anim="stagger" className="mt-9 border-t border-line">
+          <div
+            data-anim="stagger"
+            className="mt-5 flex flex-wrap gap-2 border-b border-line pb-5"
+          >
+            <a
+              href={`tel:${storeContact.phoneTel}`}
+              className="inline-flex items-center gap-2 border border-line bg-white px-3 py-2 text-[13px] font-medium text-ink transition-colors hover:border-accent/60"
+            >
+              <span className="text-accent" aria-hidden>
+                ☎
+              </span>
+              {storeContact.phone}
+            </a>
+            <a
+              href={`mailto:${storeContact.email}`}
+              className="inline-flex items-center gap-2 border border-line bg-white px-3 py-2 text-[13px] font-medium text-ink transition-colors hover:border-accent/60"
+            >
+              <span className="text-accent" aria-hidden>
+                ✉
+              </span>
+              {storeContact.email}
+            </a>
+            <Link
+              href="/stores"
+              className="inline-flex items-center gap-2 border border-line bg-white px-3 py-2 text-[13px] font-medium text-ink transition-colors hover:border-accent/60"
+            >
+              <span className="text-accent" aria-hidden>
+                ◉
+              </span>
+              {storeCities.length} cities · {storeCount}+ stores
+            </Link>
+          </div>
+
+          <div data-anim="stagger" className="mt-1 border-t border-line">
             {items.map((item, index) => {
               const open = openIndex === index;
 
@@ -68,7 +111,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
                   <button
                     type="button"
                     onClick={() => toggle(index)}
-                    className="group flex w-full items-start gap-3 py-5 text-left sm:gap-4"
+                    className="group flex w-full items-start gap-3 py-4 text-left sm:gap-4"
                     aria-expanded={open}
                   >
                     <span
@@ -79,7 +122,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span
-                      className={`flex-1 text-base font-semibold transition-colors sm:text-lg ${
+                      className={`flex-1 text-[15px] font-semibold leading-snug transition-colors sm:text-base ${
                         open ? "text-ink" : "text-ink/80 group-hover:text-ink"
                       }`}
                     >
@@ -101,7 +144,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
                     className="overflow-hidden"
                     style={index === 0 ? undefined : { height: 0, visibility: "hidden" }}
                   >
-                    <p className="pb-5 pl-8 pr-6 text-sm leading-relaxed text-ink-soft sm:pl-10">
+                    <p className="pb-4 pl-8 pr-4 text-sm leading-relaxed text-ink-soft sm:pl-10">
                       {item.answer}
                     </p>
                   </div>
@@ -110,16 +153,16 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
             })}
           </div>
 
-          <div data-anim="fade" className="mt-8 flex flex-wrap gap-3">
+          <div data-anim="fade" className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/contact"
-              className="inline-flex bg-accent px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-deep"
+              className="inline-flex bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-deep"
             >
               Contact us
             </Link>
             <Link
               href="/stores"
-              className="inline-flex border border-line px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
+              className="inline-flex border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
             >
               Find a store
             </Link>
@@ -128,26 +171,62 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
 
         <div
           data-anim="image"
-          className="relative order-1 min-h-[360px] overflow-hidden bg-bg-deep sm:min-h-[480px] lg:order-2 lg:min-h-full lg:self-stretch"
+          className="relative order-1 min-h-[340px] overflow-hidden bg-bg-deep sm:min-h-[400px] lg:order-2 lg:min-h-full"
         >
-          <div className="relative h-full min-h-[360px] sm:min-h-[480px] lg:sticky lg:top-0 lg:h-[min(100vh,920px)] lg:min-h-[720px]">
-            <Image
-              src={mediaUrl("/sections/faq-showroom.jpg")}
-              alt="FIAM lighting showroom with decorative and commercial fixtures"
-              fill
-              unoptimized
-              quality={92}
-              sizes="(max-width:1024px) 100vw, 52vw"
-              className="object-cover object-[center_35%]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
-            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/65">
-                Showroom
-              </p>
-              <p className="mt-1.5 max-w-xs text-lg font-semibold tracking-tight text-white">
-                See the range in person at partner stores nationwide
-              </p>
+          <Image
+            src={mediaUrl("/sections/faq-showroom.jpg")}
+            alt="FIAM lighting showroom with decorative and commercial fixtures"
+            fill
+            unoptimized
+            priority={false}
+            quality={92}
+            sizes="(max-width:1024px) 100vw, 50vw"
+            className="object-cover object-center"
+          />
+          <Image
+            src={mediaUrl("/sections/faq-living.jpg")}
+            alt=""
+            fill
+            unoptimized
+            aria-hidden
+            className="object-cover object-center opacity-0 mix-blend-soft-light lg:opacity-[0.22]"
+            sizes="(max-width:1024px) 100vw, 50vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent" />
+
+          <div className="relative flex h-full min-h-[340px] flex-col justify-between p-5 sm:min-h-[400px] sm:p-6 lg:min-h-full lg:p-8">
+            <p className="max-w-[14rem] text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">
+              {company.hours}
+            </p>
+
+            <div>
+              <div className="grid grid-cols-3 gap-2 border border-white/15 bg-black/45 p-3 backdrop-blur-sm sm:gap-3 sm:p-4">
+                {highlights.map((h) => (
+                  <div key={h.label} className="text-center sm:text-left">
+                    <p className="text-lg font-semibold tabular-nums tracking-tight text-white sm:text-xl">
+                      {h.value}
+                    </p>
+                    <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/55">
+                      {h.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 sm:mt-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
+                  Showroom
+                </p>
+                <p className="mt-1 max-w-sm text-base font-semibold leading-snug tracking-tight text-white sm:text-lg">
+                  See the range in person at partner stores nationwide
+                </p>
+                <Link
+                  href="/stores"
+                  className="mt-3 inline-flex text-sm font-medium text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline"
+                >
+                  View store locator →
+                </Link>
+              </div>
             </div>
           </div>
         </div>

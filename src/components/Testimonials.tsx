@@ -114,10 +114,10 @@ const testimonials = [
 function TestimonialCard({ t, index }: { t: (typeof testimonials)[number]; index: number }) {
   return (
     <blockquote className="testimonial-card relative flex w-[min(88vw,360px)] shrink-0 flex-col border border-white/12 bg-white/[0.04] p-6 sm:w-[380px] sm:p-8">
-      <span className="font-display text-[3.5rem] leading-none text-accent/90 sm:text-[4rem]" aria-hidden>
+      <span className="text-[2rem] leading-none text-accent" aria-hidden>
         “
       </span>
-      <p className="mt-1 text-[15px] leading-relaxed text-white/88 sm:text-[1.02rem]">{t.quote}</p>
+      <p className="mt-2 text-[15px] leading-relaxed text-white/88 sm:text-[1rem]">{t.quote}</p>
       <footer className="mt-auto pt-6">
         <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/38">
           {String((index % testimonials.length) + 1).padStart(2, "0")} · {t.focus}
@@ -141,15 +141,16 @@ export function Testimonials() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_12%_0%,rgba(232,93,4,0.12),transparent_55%),radial-gradient(ellipse_45%_40%_at_88%_100%,rgba(232,93,4,0.08),transparent_50%)]"
       />
 
-      <div className="container-page section-pad relative">
-        <div className="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
+      <div className="section-pad relative pb-0">
+      <div className="container-page">
+        <div className="mb-6 flex flex-col gap-3 md:mb-7 md:flex-row md:items-end md:justify-between">
           <div className="max-w-lg">
             <p data-anim="fade" className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">
               Client feedback
             </p>
             <h2
               data-anim="lines"
-              className="mt-3 text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-tight tracking-tight"
+              className="mt-2 text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-tight tracking-tight"
             >
               What clients say
             </h2>
@@ -171,7 +172,7 @@ export function Testimonials() {
 
       <div
         data-anim="fade"
-        className="testimonial-marquee border-t border-white/12 pb-[clamp(3.5rem,7vw,6rem)] pt-10"
+        className="testimonial-marquee border-t border-white/12 pt-6 pb-[clamp(2rem,4vw,3rem)]"
       >
         <div className="testimonial-marquee__viewport">
           <div className="testimonial-marquee__track flex gap-5 sm:gap-6">
@@ -180,6 +181,7 @@ export function Testimonials() {
             ))}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
