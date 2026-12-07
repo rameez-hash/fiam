@@ -115,3 +115,43 @@ mark.hl {
     scroll-behavior: auto;
   }
 }
+
+@keyframes testimonial-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.testimonial-marquee__viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.testimonial-marquee__track {
+  width: max-content;
+  animation: testimonial-marquee 72s linear infinite;
+}
+
+.testimonial-marquee:hover .testimonial-marquee__track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee__viewport {
+    overflow-x: auto;
+    mask-image: none;
+    scroll-snap-type: x mandatory;
+    padding-inline: max(1rem, calc((100% - 1180px) / 2 + 1rem));
+  }
+
+  .testimonial-marquee__track {
+    animation: none;
+  }
+
+  .testimonial-card {
+    scroll-snap-align: start;
+  }
+}
